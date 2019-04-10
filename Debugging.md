@@ -30,6 +30,21 @@ Which will visualize the graph nicely.
 
 ![tensorflow graph](https://files.gitter.im/henon/rXZ0/image.png)
 
+The above graph is produced by this little pice of code:
+
+`var graph = tf.Graph().as_default();
+with<Graph>(graph, g =>
+{
+	var x = constant_op.constant(10);
+	var true_fn = new Func<Tensor>(() =>
+	{
+	    var (c_op, op_desc) = ops._create_c_op(g, ops._NodeDef("Identity", "cond/myop"), new[] { x }, new Operation[0]);
+	    return x;
+	});
+	control_flow_ops.cond(x < 10, true_fn, () => x);
+});
+`
+
 Doing the same in Python is much easier, we can directly write the event file:
 
 `writer = tf.summary.FileWriter(logdir="D:/dev/tensorboard/logdir", graph=tf.get_default_graph())  # write to event
