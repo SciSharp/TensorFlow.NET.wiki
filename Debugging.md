@@ -32,7 +32,8 @@ Which will visualize the graph nicely.
 
 The above graph is produced by this little pice of code:
 
-`var graph = tf.Graph().as_default();
+```csharp
+var graph = tf.Graph().as_default();
 with<Graph>(graph, g =>
 {
 	var x = constant_op.constant(10);
@@ -43,7 +44,7 @@ with<Graph>(graph, g =>
 	});
 	control_flow_ops.cond(x < 10, true_fn, () => x);
 });
-`
+```
 
 Doing the same in Python is much easier, we can directly write the event file:
 
