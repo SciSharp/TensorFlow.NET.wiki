@@ -2,7 +2,9 @@
 
 To print out a text representation of the current graph:
 
-`tf.train.export_meta_graph(@"sharp.meta.txt", as_text:true);`
+```csharp
+tf.train.export_meta_graph(@"sharp.meta.txt", as_text:true);
+```
 
 Doing this in both TensorFlow.NET and Python allows you to compare the graph nodes with a text diffing tool.
 
@@ -10,17 +12,20 @@ Doing this in both TensorFlow.NET and Python allows you to compare the graph nod
 
 To visualize the TensorFlow.NET-graph with Tensorboard, first export it as binary meta file:
 
-`tf.train.export_meta_graph(@"sharp.meta", as_text:false);`
+```csharp
+tf.train.export_meta_graph(@"sharp.meta", as_text:false);
+```
 
 Then use Python to convert the meta format into an event file:
 
-`import tensorflow
+```python
+import tensorflow
 tf=tensorflow
 
 saver = tf.train.import_meta_graph("sharp.meta")
 writer = tf.summary.FileWriter(logdir="c:/tensorboard/logdir", graph=tf.get_default_graph())  # write to event
 writer.flush()
-`
+```
 
 Start Tensorboard:
 
@@ -48,8 +53,9 @@ with<Graph>(graph, g =>
 
 Doing the same in Python is much easier, we can directly write the event file:
 
-`writer = tf.summary.FileWriter(logdir="D:/dev/tensorboard/logdir", graph=tf.get_default_graph())  # write to event
+```python
+writer = tf.summary.FileWriter(logdir="D:/dev/tensorboard/logdir", graph=tf.get_default_graph())  # write to event
 writer.flush()
-`
+```
 
 Comparing the viszalized graphs can make finding bugs a lot easier.
