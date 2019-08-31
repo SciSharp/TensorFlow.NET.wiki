@@ -6,7 +6,7 @@ This allows cleaner and similar code to Python and still having complete isolati
 
 #### Capabilities
 - Initialize sessions and graphs.
-- Call `your_session.run(...)` parallely and in separate threads regardless to the defaults in the current thread.
+- Call `your_session.run(...)` parallely and in separate threads regardless to the defaults in the executing thread.
 
 #### Limitations
 - When writing a model, it has to be done in the same thread unless `yourgraph.as_default()` is called in a different thread. <br>
