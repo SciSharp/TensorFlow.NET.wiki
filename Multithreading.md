@@ -5,7 +5,7 @@ it accesses `tf.get_default_graph()` to initialize an `Operation` in it.<br>
 This allows cleaner and similar code to Python and still having complete isolation between threads.
 
 #### Capabilities
-- Initialize sessions and graphs.
+- Initialize sessions, graphs and operations in completely isolation from other threads.
 - Call `your_session.run(...)` parallely and in separate threads regardless to the defaults in the executing thread.
 
 #### Limitations
