@@ -1,4 +1,4 @@
-Tensorflow.NET's is thread-safe, our multithreading model is thread-wide [Session](https://github.com/SciSharp/TensorFlow.NET/tree/master/src/TensorFlowNET.Core/Sessions) and [Graph](https://github.com/SciSharp/TensorFlow.NET/blob/master/src/TensorFlowNET.Core/Graphs/); meaning `tf.get_default_graph/session()` are unique to the thread they are executed in.
+Tensorflow.NET is thread-safe, our multithreading model is thread-wide [Session](https://github.com/SciSharp/TensorFlow.NET/tree/master/src/TensorFlowNET.Core/Sessions) and [Graph](https://github.com/SciSharp/TensorFlow.NET/blob/master/src/TensorFlowNET.Core/Graphs/); meaning `tf.get_default_graph/session()` are unique to the thread they are executed in.
 
 We chose this model because a dominant portion of our api does not accept `Graph` as an argument, instead 
 it accesses `tf.get_default_graph()` to initialize an `Operation` in it.<br>
