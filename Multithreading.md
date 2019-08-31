@@ -14,6 +14,11 @@ For example
 : You can't start a model and then continue it in a Task unless you call `graph.as_default()` and `session.as_default()` before doing so.
 - Tensorflow's c_api for the most part is thread-safe, calls of `status.Check()` sometimes to be inside a process-wide lock, for example:
     ```C#
-    lock (Locks.ProcessWide) { var status = new Status(); c_api.someapicall(); status.Check(true); }
+    lock (Locks.ProcessWide) 
+    { 
+        var status = new Status(); 
+        c_api.someapicall(); 
+        status.Check(true); 
+    }
     ```
 
