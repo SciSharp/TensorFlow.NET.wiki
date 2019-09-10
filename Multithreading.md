@@ -28,4 +28,4 @@ For example
     ``` C#
     Task.Factory.StartNew(() => { ... }, TaskCreationOptions.LongRunning);
     ```
-  If a `Graph` or `Session` were created in `thread x`, in order to use them in `thread y` the developer must call `Session.as_default()` and Graph.as_default() first before using it.
+  If a `Graph` or `Session` were created in `thread x`, in order to use them in `thread y` the developer must call `Session.as_default()` and `Graph.as_default()` first before using it.
