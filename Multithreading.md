@@ -23,8 +23,9 @@ For example
         status.Check(true); 
     }
     ```
-- Lack of support for `Task.Run(...)` because `TaskScheduler` can't assure the tasks will be run in different threads,
+- Lack of support for TPL. `Task.Run(...)` because `TaskScheduler` can't assure the tasks will be run in different threads,
   Only way to use Task with `Tensorflow.NET` is to initiate tasks like this:
     ``` C#
     Task.Factory.StartNew(() => { ... }, TaskCreationOptions.LongRunning);
     ```
+  If a `Graph` or `Session` were created in `thread x`, in order to use them in `thread y` the developer must call `Session.as_default()` and Graph.as_default() first before using it.
