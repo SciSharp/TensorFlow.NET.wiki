@@ -4,7 +4,7 @@ We chose this model because a dominant portion of our api does not accept `Graph
 it accesses `tf.get_default_graph()` to initialize an `Operation` in it.<br>
 This allows cleaner and similar code to Python and still having complete isolation between threads.
 
-Due to lack of documentation in Tensorflow regarding their c_api, we don't know which of their API is threadsafe therefore some issues such as access violation or other types of memory corruption might occur. Let us know and we'll work to get it fixed. In most cases wrapping code with `lock (Locks.ProcessWide)` solves the problem.
+Due to lack of documentation in Tensorflow regarding their c_api, we don't know which of their API is threadsafe therefore some issues such as access violation or other types of memory corruption might occur. Let us know about it and we'll work to get it fixed. In most cases wrapping code with `lock (Locks.ProcessWide)` solves the problem.
 
 #### Capabilities
 - Initialize sessions, graphs and operations in completely isolation from other threads.
