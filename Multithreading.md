@@ -29,3 +29,9 @@ For example
     Task.Factory.StartNew(() => { ... }, TaskCreationOptions.LongRunning);
     ```
 - If a `Graph` or `Session` were created in `thread x`, in order to use them in `thread y` the developer must call `Session.as_default()` and `Graph.as_default()` first before using it.
+
+#### Jupyter Notebooks
+Call `tf.enforce_singlethreading()` in the begginging of your notebook.<br>
+It was created specially for specific cases like Jupyter notebook where different threads can call your code chunks.
+This will cause the library to always behave as if it is run on a single thread but does not use any locking calls.<br>
+Simply put to words: makes the library forcefully singlethreaded but unsafe multithreaded calls.
