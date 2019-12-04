@@ -28,6 +28,8 @@ For example
     ``` C#
     Task.Factory.StartNew(() => { ... }, TaskCreationOptions.LongRunning);
     ```
+  You must create the session and graph only inside that `Action` pass to the `Task` factory.
+  In order to use the graph and session created inside the task on an outside code, call `sess.as_default()` and `graph.as_default()`
 - If a `Graph` or `Session` were created in `thread x`, in order to use them in `thread y` the developer must call `Session.as_default()` and `Graph.as_default()` first before using it.
 
 #### Jupyter Notebooks
