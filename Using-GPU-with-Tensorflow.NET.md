@@ -2,7 +2,7 @@ This article will explains in steps how to install Tensorflow-GPU and setup with
 
 ## Installing Tensorflow.NET-GPU on Windows
 1. Make sure your projects are targeting x64 as tensorflow does not support x32 architecture.
-2. Uninstall any existing tensorflow redist packages and install one of the following:
+2. Uninstall any existing tensorflow redist packages and install the following:
     ```sh
     PM> Install-Package SciSharp.TensorFlow.Redist-Windows-GPU
     ```
