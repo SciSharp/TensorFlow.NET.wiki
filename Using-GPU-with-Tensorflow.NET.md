@@ -6,7 +6,8 @@ This article will explains in steps how to install Tensorflow-GPU and setup with
     ```sh
     PM> Install-Package SciSharp.TensorFlow.Redist-Windows-GPU
     ```
-    Rebuild your project, ensure that `tensorflow.dll` is copied to your output folder (e.g. bin/debug/tensorflow.dll or bin/debug/runtimes/win-x64/native/tensorflow.dll) and check its size, it should be above 300MB. If it's below 150MB - it is likely to be a CPU version; delete it and rebuild the project.
+    Rebuild your project, ensure that `tensorflow.dll` is copied to your output folder (e.g. `bin/debug/tensorflow.dll` or `bin/debug/runtimes/win-x64/native/tensorflow.dll`) and check its size.<br>
+    The `.dll` should be above 300MB. If it's below 150MB - it is likely to be a CPU version; delete it and rebuild the project.
 
 
 
