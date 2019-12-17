@@ -1,9 +1,10 @@
+# Installing Tensorflow.NET-GPU on Windows
+
 This article will explains in steps how to install Tensorflow-GPU to work with Tensorflow.NET in a C# project.
 1. Make sure your projects are targeting x64 as tensorflow does not support x32 architecture.
 2. Uninstall any existing tensorflow redist packages and install one of the following:
     ```sh
     PM> Install-Package SciSharp.TensorFlow.Redist-Windows-GPU
-    PM> Install-Package SciSharp.TensorFlow.Redist-Linux-GPU
     ```
     Rebuild your project, ensure that `tensorflow.dll` is copied to your output folder (e.g. bin/debug/tensorflow.dll) and check its size, it should be above 300MB.
 
