@@ -1,4 +1,4 @@
-# Installing Tensorflow.NET-GPU on Windows
+## Installing Tensorflow.NET-GPU on Windows
 
 This article will explains in steps how to install Tensorflow-GPU to work with Tensorflow.NET in a C# project.
 1. Make sure your projects are targeting x64 as tensorflow does not support x32 architecture.
